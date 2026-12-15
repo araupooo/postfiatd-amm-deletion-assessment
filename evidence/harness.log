@@ -1,0 +1,24 @@
+case=empty-pool-deletable result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=no-amm result=terNO_AMM expected=terNO_AMM status=PASS
+case=non-empty-blocked result=tecAMM_NOT_EMPTY expected=tecAMM_NOT_EMPTY status=PASS
+case=dust-lp-blocked result=tecAMM_NOT_EMPTY expected=tecAMM_NOT_EMPTY status=PASS
+case=delete-two-lines result=('tesSUCCESS', 2, 0, True) expected=('tesSUCCESS', 2, 0, True) status=PASS
+case=delete-512-lines result=('tesSUCCESS', 512, 0, True) expected=('tesSUCCESS', 512, 0, True) status=PASS
+case=delete-513-incomplete result=('tecINCOMPLETE', 512, 1, True) expected=('tecINCOMPLETE', 512, 1, True) status=PASS
+case=delete-2000-incomplete result=('tecINCOMPLETE', 512, 1488, True) expected=('tecINCOMPLETE', 512, 1488, True) status=PASS
+case=delete-nonzero-balance-internal result=('tecINTERNAL', 0, 2, False) expected=('tecINTERNAL', 0, 2, False) status=PASS
+case=delete-non-trustline-internal result=('tecINTERNAL', 0, 2, False) expected=('tecINTERNAL', 0, 2, False) status=PASS
+case=delete-missing-object result=('tecINTERNAL', 0, 2, False) expected=('tecINTERNAL', 0, 2, False) status=PASS
+case=rounds-513 result=2 expected=2 status=PASS
+case=rounds-2000 result=4 expected=4 status=PASS
+case=max-deletable-value result=512 expected=512 status=PASS
+case=anyone-can-delete-empty result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=account-deletion-empty-pool result=('tesSUCCESS', 2, 0, True) expected=('tesSUCCESS', 2, 0, True) status=PASS
+case=resource-exhaustion-2000-lines result=('tecINCOMPLETE', 512, 1488, True) expected=('tecINCOMPLETE', 512, 1488, True) status=PASS
+manifest_entries=5
+case=shrunk-manifest missing=['report.md'] entries=4 result=ABORT before-regeneration
+case=shrunk-manifest result=True expected=True status=PASS
+case=manifest-tamper recorded=20ed166c26a0d57a0d185fd0a5c1210a05eced837dcf4d8fd67469d6ff982033 actual=a82724ab4bbb403afe3f0e5fd59ae3ac53a7f3fa400a7fed9c61dfcb8eaf0b90 result=ABORT before-regeneration
+case=manifest-tamper result=True expected=True status=PASS
+cases=19 passed=19
+harness=PASS
